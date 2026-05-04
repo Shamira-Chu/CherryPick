@@ -4,71 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CherryPick | Beauty Review</title>
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🍒 CherryPick</h1>
-            <p class="subtitle">Sua prateleira de beleza curada com perfeição.</p>
-        </header>
 
-        <section class="form-card">
-            <h2 style="margin-bottom: 20px; font-weight: 400;">Novo Review</h2>
-            <form id="produtoForm">
-                <div class="form-grid">
-                    <div class="input-group">
-                        <label for="nome">Nome do Produto</label>
-                        <input type="text" id="nome" placeholder="Ex: Gloss Cereja" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="tipo">Tipo</label>
-                        <select id="tipo" required>
-                            <option value="skincare">Skincare</option>
-                            <option value="cabelo">Cabelo</option>
-                            <option value="maquiagem">Maquiagem</option>
-                            <option value="perfume">Perfume</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label for="nota">Nota (0-5)</label>
-                        <input type="number" id="nota" min="0" max="5" step="0.1" value="5" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="recomendaria">Recomendaria?</label>
-                        <select id="recomendaria" required>
-                            <option value="true">Sim ✨</option>
-                            <option value="false">Não ❌</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="input-group" style="margin-top: 20px;">
-                    <label for="comentario">Seu Comentário</label>
-                    <textarea id="comentario" rows="3" placeholder="O que você achou desse produto? Detalhes sobre textura, cheiro, etc..."></textarea>
-                </div>
-                <button type="submit" class="btn-add">Adicionar à Prateleira</button>
-            </form>
-        </section>
+<div class="container">
 
-        <section class="shelf">
-            <div class="shelf-header">
-                <h2>Minha Prateleira</h2>
-                <div class="filters">
-                    <select id="filtroTipo" onchange="carregarProdutos()">
-                        <option value="">Todos os tipos</option>
+    <header>
+        <h1>🍒 CherryPick</h1>
+        <p class="subtitle">Sua prateleira de beleza curada com perfeição.</p>
+    </header>
+
+    <!-- FORM -->
+    <section class="form-card">
+        <h2 style="margin-bottom: 20px;">Novo Review</h2>
+
+        <form id="produtoForm">
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Produto</label>
+                    <input type="text" id="nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Tipo</label>
+                    <select id="tipo">
                         <option value="skincare">Skincare</option>
                         <option value="cabelo">Cabelo</option>
                         <option value="maquiagem">Maquiagem</option>
-                        <option value="perfume">Perfume</option>
                     </select>
                 </div>
-            </div>
-            <div id="productsGrid" class="products-grid">
-                <!-- Produtos serão inseridos aqui pelo JavaScript -->
-            </div>
-        </section>
-    </div>
 
-    <script src="script.js"></script>
+                <div class="input-group">
+                    <label>Nota</label>
+                    <input type="number" id="nota" min="0" max="5" step="0.1" value="5">
+                </div>
+
+                <div class="input-group">
+                    <label>Recomenda?</label>
+                    <select id="recomendaria">
+                        <option value="true">Sim ✨</option>
+                        <option value="false">Não ❌</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="input-group" style="margin-top: 20px;">
+                <label>Comentário</label>
+                <textarea id="comentario" rows="3"></textarea>
+            </div>
+
+            <button class="btn-add">Adicionar</button>
+        </form>
+    </section>
+
+    <!-- LISTA -->
+    <section class="shelf">
+        <div class="shelf-header">
+            <h2>Minha Prateleira</h2>
+
+            <select id="filtroTipo" onchange="carregarProdutos()">
+                <option value="">Todos</option>
+                <option value="skincare">Skincare</option>
+                <option value="cabelo">Cabelo</option>
+                <option value="maquiagem">Maquiagem</option>
+            </select>
+        </div>
+
+        <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
